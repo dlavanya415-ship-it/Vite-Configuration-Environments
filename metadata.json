@@ -1,0 +1,6 @@
+{
+  "name": "DeployGate Release Studio",
+  "description": "Multi-environment release payload validation and build configuration console built with Vite, HTML5, CSS3, and modular JavaScript.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

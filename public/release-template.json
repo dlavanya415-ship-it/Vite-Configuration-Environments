@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "templateName": "DeployGate Release Manifest v3",
+  "description": "Static public/ template served directly without Vite hashing.",
+  "presets": {
+    "development": {
+      "serviceName": "checkout-worker",
+      "version": "2.4.0-dev.3",
+      "endpointUrl": "http://localhost:8080/health",
+      "port": 8080,
+      "timeoutMs": 12000,
+      "rateLimitRpm": 120,
+      "ownerEmail": "platform-dev@deploygate.example.com",
+      "checksumSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "releaseNotes": "Local integration build with verbose request tracing enabled."
+    },
+    "staging": {
+      "serviceName": "billing-webhook-api",
+      "version": "2.4.0-rc.1",
+      "endpointUrl": "https://staging-billing.deploygate.example.com/v2",
+      "port": 8443,
+      "timeoutMs": 8000,
+      "rateLimitRpm": 600,
+      "ownerEmail": "release-eng@deploygate.example.com",
+      "checksumSha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+      "releaseNotes": "Release candidate soak test for webhook retry backoff."
+    },
+    "production": {
+      "serviceName": "auth-edge-gateway",
+      "version": "3.1.2",
+      "endpointUrl": "https://auth.deploygate.example.com/v3",
+      "port": 8443,
+      "timeoutMs": 5000,
+      "rateLimitRpm": 2400,
+      "ownerEmail": "sre-oncall@deploygate.example.com",
+      "checksumSha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+      "releaseNotes": "Production roll-out with tightened edge timeout and TLS enforcement."
+    }
+  }
+}
